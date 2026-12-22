@@ -1,0 +1,17 @@
+{
+  "name": "container-with-most-water",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Container with most water: brute force and two pointers",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test \"dist/test/**/*.test.js\"",
+    "bench": "tsc -p tsconfig.json && node dist/bench/bench.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

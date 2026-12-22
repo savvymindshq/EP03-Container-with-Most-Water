@@ -1,0 +1,15 @@
+[project]
+name = "container-with-most-water"
+version = "1.0.0"
+description = "Container with most water: brute force and two pointers"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["."]

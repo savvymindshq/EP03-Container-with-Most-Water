@@ -1,0 +1,17 @@
+[package]
+name = "container_water"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"
+
+# `cargo build --release` is what the language comparison times: opt-level 3, bounds checks on,
+# overflow checks off, no extra tuning (no LTO, no target-cpu, no unsafe).
+[profile.release]
+opt-level = 3

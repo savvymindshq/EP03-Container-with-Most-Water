@@ -1,0 +1,7 @@
+; Shared helpers: a tiny JSON reader (the standard library has none), the timing
+; protocol (the same as in the other languages), a monotonic clock and a check counter.
+(library
+ (name support)
+ (foreign_stubs
+  (language c)
+  (names clock_stubs)))

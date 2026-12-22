@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [csharp, fsharp, ocaml, rust, python, go, typescript]
+    steps:
+      - uses: actions/checkout@v4
+
+      - if: matrix.language == 'csharp' || matrix.language == 'fsharp'
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - if: matrix.language == 'csharp' || matrix.language == 'fsharp'
+        working-directory: ${{ matrix.language }}
+        run: dotnet test -c Release
+
+      - if: matrix.language == 'ocaml'
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.2"
+      - if: matrix.language == 'ocaml'
+        working-directory: ocaml
+        run: opam install dune --yes && opam exec -- dune test --force
+
+      - if: matrix.language == 'rust'
+        uses: dtolnay/rust-toolchain@stable
+      - if: matrix.language == 'rust'
+        working-directory: rust
+        run: cargo test
+
+      - if: matrix.language == 'python'
+        uses: astral-sh/setup-uv@v6
+      - if: matrix.language == 'python'
+        working-directory: python
+        run: uv run pytest -v
+
+      - if: matrix.language == 'go'
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+      - if: matrix.language == 'go'
+        working-directory: go
+        run: go vet ./... && go test -v ./...
+
+      - if: matrix.language == 'typescript'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: matrix.language == 'typescript'
+        working-directory: typescript
+        run: npm ci && npm test
